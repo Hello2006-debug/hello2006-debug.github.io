@@ -1,0 +1,51 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="/" class="logo">Melissa</a>
+        <div class="nav-links">
+          <a href="/projects">Projects</a>
+          <a href="/manifesto">Manifesto</a>
+          <a href="/about">About</a>
+          <button id="theme-toggle" aria-label="Toggle theme">☀️</button>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <p>Built by Melissa · CSC 363 Human-Computer Interaction · Davidson College</p>
+    </footer>
+
+    <script>
+      const btn = document.getElementById("theme-toggle") as HTMLButtonElement;
+      const root = document.documentElement;
+      // Matrix (dark) is the default; only switch to light if chosen before.
+      if (localStorage.getItem("theme") === "light") root.classList.add("light");
+      btn.textContent = root.classList.contains("light") ? "🌙" : "☀️";
+      btn.addEventListener("click", () => {
+        root.classList.toggle("light");
+        const mode = root.classList.contains("light") ? "light" : "matrix";
+        localStorage.setItem("theme", mode);
+        btn.textContent = mode === "light" ? "🌙" : "☀️";
+      });
+    </script>
+  </body>
+</html>

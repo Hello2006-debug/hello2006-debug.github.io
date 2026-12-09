@@ -1,0 +1,45 @@
+---
+import Layout from "../layouts/layouts.astro";
+import { projects, personalProjects } from "../data/projects";
+---
+
+<Layout title="Projects · Melissa">
+  <header class="page-head">
+    <h1>My Work</h1>
+    <p>A journey through four design sprints, plus projects I've built on my own.</p>
+  </header>
+
+  <section class="projects">
+    <h2>Design Sprints</h2>
+    <p class="section-intro">Each sprint explored a different medium — follow the path from the first to the last.</p>
+    <div class="roadmap">
+      {projects.map((project, i) => (
+        <article class="roadmap-item reveal">
+          <div class="roadmap-marker">{i + 1}</div>
+          <div class="card">
+            <h3>{project.title}</h3>
+            <p>{project.blurb}</p>
+            <p class="role">{project.role}</p>
+            <a href={project.url}>View project →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const items = document.querySelectorAll<HTMLElement>(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    items.forEach((item) => observer.observe(item));
+  </script>
+</Layout>

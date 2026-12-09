@@ -1,0 +1,43 @@
+---
+import Layout from "../layouts/layouts.astro";
+import { personalProjects } from "../data/projects";
+---
+
+<Layout title="About · Melissa">
+  <header class="page-head">
+    <h1>About Me</h1>
+  </header>
+
+  <section class="about">
+    <p class="lead">
+      I'm Melissa, a Computer Science major and Digital Studies minor at Davidson
+      College, currently a junior. I'm working toward becoming a full-stack engineer,
+      and I'm happiest building things that sit right where people and technology meet.
+    </p>
+    <p>
+      I like turning that interest into real work across campus. I build software as a
+      developer in Davidson's Next Level Program, serve as a Resident Advisor and a
+      Housing Operations Intern with Residence Life, and help run Hack@Davidson as its
+      secretary.
+    </p>
+    <p>
+      I grew up speaking Kinyarwanda, study French, and came to Davidson as an
+      international student, so moving between languages and perspectives feels natural
+      to me, and it's part of what pulls me toward human-centered design.
+    </p>
+  </section>
+
+  <section class="projects" id="personal-projects">
+    <h2>Things I've built outside of HCI</h2>
+    <div class="project-grid">
+      {personalProjects.map((project) => (
+        <article class="card">
+          <h3>{project.title}</h3>
+          <p>{project.blurb}</p>
+          <p class="role">{project.role}</p>
+          <a href={project.url}>View project →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>
